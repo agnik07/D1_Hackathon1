@@ -10,26 +10,21 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Triggers when systolic blood pressure is above a high threshold.
+ * Triggers when blood pressure exceeds 140/90 mmHg.
  */
 public final class HypertensionRule implements ClinicalRule {
 
     private static final String RULE_ID = "HYPERTENSION";
-    private static final int SYSTOLIC_THRESHOLD = 180;
+    private static final int SYSTOLIC_THRESHOLD = 140;
+    private static final int DIASTOLIC_THRESHOLD = 90;
 
-    /**
-     * Evaluates the rule.
-     *
-     * @param vitals vitals snapshot
-     * @return optional alert
-     */
     @Override
     public Optional<ClinicalAlert> evaluate(Vitals vitals) {
-        if (vitals.systolicBp() > SYSTOLIC_THRESHOLD) {
+        if (vitals.systolicBp() > SYSTOLIC_THRESHOLD || vitals.diastolicBp() > DIASTOLIC_THRESHOLD) {
             return Optional.of(new ClinicalAlert(
                     RULE_ID,
-                    ClinicalAlert.Severity.MODERATE,
-                    "Systolic blood pressure is elevated: " + vitals.systolicBp() + " mmHg",
+                    ClinicalAlert.Severity.HIGH,
+                    "Elevated blood pressure: " + vitals.systolicBp() + "/" + vitals.diastolicBp() + " mmHg",
                     Instant.now(),
                     List.of(
                             new ClinicalRecommendation("Assess for hypertensive urgency/emergency signs."),
@@ -40,4 +35,3 @@ public final class HypertensionRule implements ClinicalRule {
         return Optional.empty();
     }
 }
-

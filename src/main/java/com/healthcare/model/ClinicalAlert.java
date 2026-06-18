@@ -7,7 +7,7 @@ import java.util.List;
  * Immutable representation of a clinical alert produced by rules.
  *
  * @param ruleId identifier for the producing rule
- * @param severity severity level (e.g., LOW, MODERATE, HIGH)
+ * @param severity severity level (LOW, MEDIUM, HIGH, CRITICAL)
  * @param message human-readable description
  * @param timestamp time of alert creation
  * @param recommendations recommended actions
@@ -21,12 +21,13 @@ public record ClinicalAlert(
 ) {
 
     /**
-     * Severity levels for alerts.
+     * Alert priority levels aligned with clinical escalation protocols.
      */
     public enum Severity {
         LOW,
-        MODERATE,
-        HIGH
+        MEDIUM,
+        HIGH,
+        CRITICAL
     }
 
     /**
@@ -53,4 +54,3 @@ public record ClinicalAlert(
         recommendations = List.copyOf(recommendations);
     }
 }
-

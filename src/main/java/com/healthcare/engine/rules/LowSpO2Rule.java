@@ -10,34 +10,24 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Triggers when SpO2 is below a threshold.
+ * Triggers when SpO₂ is below 92%.
  */
 public final class LowSpO2Rule implements ClinicalRule {
 
     private static final String RULE_ID = "LOW_SPO2";
     private static final int THRESHOLD_PERCENT = 92;
 
-    /**
-     * Evaluates the rule.
-     *
-     * @param vitals vitals snapshot
-     * @return optional alert
-     */
     @Override
     public Optional<ClinicalAlert> evaluate(Vitals vitals) {
         if (vitals.spo2Percent() < THRESHOLD_PERCENT) {
             return Optional.of(new ClinicalAlert(
                     RULE_ID,
-                    ClinicalAlert.Severity.HIGH,
+                    ClinicalAlert.Severity.CRITICAL,
                     "Oxygen saturation is low: " + vitals.spo2Percent() + "%",
                     Instant.now(),
-                    List.of(
-                            new ClinicalRecommendation("Ensure airway/oxygenation support as appropriate."),
-                            new ClinicalRecommendation("Recheck SpO2 and consider escalating care if persistent.")
-                    )
+                    List.of(new ClinicalRecommendation("Low SpO₂ → Oxygen support assessment required."))
             ));
         }
         return Optional.empty();
     }
 }
-

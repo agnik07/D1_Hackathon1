@@ -44,7 +44,7 @@ public final class ClinicalDecisionEngine {
             rule.evaluate(vitals).ifPresent(alerts::add);
         }
 
-        alerts.sort(Comparator.comparing(a -> a.severity().ordinal()).reversed());
+        alerts.sort(Comparator.comparing(ClinicalAlert::severity).reversed());
 
         String summary;
         if (alerts.isEmpty()) {
