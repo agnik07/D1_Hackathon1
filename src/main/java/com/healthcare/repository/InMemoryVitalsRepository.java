@@ -4,15 +4,14 @@ import com.healthcare.model.Vitals;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Thread-safe in-memory repository for vitals.
- *
- * <p>Intended for demos/testing; replace with persistence-backed implementation in production.
+ * Thread-safe in-memory repository for vitals with write support.
  */
-public final class InMemoryVitalsRepository implements VitalsRepository {
+public final class InMemoryVitalsRepository implements MutableVitalsRepository {
 
-    private final Map<String, Vitals> latestVitalsByPatientId;
+    private final ConcurrentHashMap<String, Vitals> latestVitalsByPatientId = new ConcurrentHashMap<>();
 
     /**
      * Creates a new in-memory repository.
@@ -20,19 +19,17 @@ public final class InMemoryVitalsRepository implements VitalsRepository {
      * @param latestVitalsByPatientId map from patientId to vitals
      */
     public InMemoryVitalsRepository(Map<String, Vitals> latestVitalsByPatientId) {
-        if (latestVitalsByPatientId == null) {
-            throw new IllegalArgumentException("latestVitalsByPatientId must be provided");
+        if (latestVitalsByPatientId != null) {
+            this.latestVitalsByPatientId.putAll(latestVitalsByPatientId);
         }
-        this.latestVitalsByPatientId = Map.copyOf(latestVitalsByPatientId);
     }
 
     /**
-     * Retrieves the latest vitals snapshot for a patient.
-     *
-     * @param patientId patient identifier
-     * @return latest vitals snapshot
-     * @throws IllegalArgumentException if patientId is unknown
+     * Creates an empty repository.
      */
+    public InMemoryVitalsRepository() {
+    }
+
     @Override
     public Vitals getLatestVitals(String patientId) {
         if (patientId == null || patientId.isBlank()) {
@@ -44,5 +41,15 @@ public final class InMemoryVitalsRepository implements VitalsRepository {
         }
         return Objects.requireNonNull(vitals);
     }
-}
 
+    @Override
+    public void saveVitals(String patientId, Vitals vitals) {
+        if (patientId == null || patientId.isBlank()) {
+            throw new IllegalArgumentException("patientId must be provided");
+        }
+        if (vitals == null) {
+            throw new IllegalArgumentException("vitals must be provided");
+        }
+        latestVitalsByPatientId.put(patientId, vitals);
+    }
+}
