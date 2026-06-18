@@ -1,0 +1,24 @@
+# Maven
+/target/
+
+# Logs
+*.log
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+
+# Coverage
+*.exec
+jacoco.exec
+coverage/
+
+# Output artifacts
+/output/
+

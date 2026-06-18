@@ -4,18 +4,18 @@ Simulated family-history analysis across increasing dataset sizes.
 
 | Records | Strategy | Time (ms) | Memory (bytes) | Max Depth | Throughput (ops/s) |
 |---------|----------|-----------|----------------|-----------|--------------------|
-| 1000 | Recursive | 14.000 | 384 | 4 | 71429 |
+| 1000 | Recursive | 9.000 | 384 | 4 | 111111 |
 | 1000 | Tail Recursive | 4.000 | 384 | 4 | 250000 |
-| 1000 | Iterative | 5.000 | 384 | 4 | 200000 |
-| 10000 | Recursive | 17.000 | 384 | 4 | 588235 |
-| 10000 | Tail Recursive | 11.000 | 384 | 4 | 909091 |
-| 10000 | Iterative | 12.000 | 384 | 4 | 833333 |
-| 100000 | Recursive | 72.000 | 384 | 4 | 1388889 |
-| 100000 | Tail Recursive | 46.000 | 384 | 4 | 2173913 |
-| 100000 | Iterative | 32.000 | 384 | 4 | 3125000 |
-| 1000000 | Recursive | 606.000 | 384 | 4 | 1650165 |
-| 1000000 | Tail Recursive | 771.000 | 384 | 4 | 1297017 |
-| 1000000 | Iterative | 797.000 | 384 | 4 | 1254705 |
+| 1000 | Iterative | 6.000 | 384 | 4 | 166667 |
+| 10000 | Recursive | 23.000 | 384 | 4 | 434783 |
+| 10000 | Tail Recursive | 21.000 | 384 | 4 | 476190 |
+| 10000 | Iterative | 17.000 | 384 | 4 | 588235 |
+| 100000 | Recursive | 95.000 | 384 | 4 | 1052632 |
+| 100000 | Tail Recursive | 44.000 | 384 | 4 | 2272727 |
+| 100000 | Iterative | 61.000 | 384 | 4 | 1639344 |
+| 1000000 | Recursive | 856.000 | 384 | 4 | 1168224 |
+| 1000000 | Tail Recursive | 986.000 | 384 | 4 | 1014199 |
+| 1000000 | Iterative | 1262.000 | 384 | 4 | 792393 |
 
 ## Recommendation
 
