@@ -1,0 +1,21 @@
+Call Stack Monitor Report
+Current Depth: 0
+Peak Depth: 4
+Estimated Memory: 384 bytes
+
+PUSH → analyze(Demo Patient → Father)
+PUSH → analyze(Father)
+PUSH → analyze(Father → Father)
+PUSH → analyze(Grandfather)
+POP ← analyze(Grandfather)
+POP ← analyze(Father → Father)
+PUSH → analyze(Father → Mother)
+PUSH → analyze(Grandmother)
+POP ← analyze(Grandmother)
+POP ← analyze(Father → Mother)
+POP ← analyze(Father)
+POP ← analyze(Demo Patient → Father)
+PUSH → analyze(Demo Patient → Mother)
+PUSH → analyze(Mother)
+POP ← analyze(Mother)
+POP ← analyze(Demo Patient → Mother)
